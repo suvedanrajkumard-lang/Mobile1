@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#050912">
+
+    <LinearLayout
+        android:id="@+id/hostTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="#081122">
+
+        <TextView
+            android:id="@+id/tvHostIp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="● HOST Starting..."
+            android:textColor="#4ADE80"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:ellipsize="end" />
+
+        <Button
+            android:id="@+id/btnTabControl"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:minWidth="0dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="CONTROL"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1D4ED8"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnTabTv"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:minWidth="0dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="TV"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#D97706"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnTabRef"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:minWidth="0dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="REF"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#0F766E"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnCopyIp"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:minWidth="0dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="COPY IP"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="#FACC15"
+            android:backgroundTint="#1E293B" />
+    </LinearLayout>
+
+    <WebView
+        android:id="@+id/hostWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

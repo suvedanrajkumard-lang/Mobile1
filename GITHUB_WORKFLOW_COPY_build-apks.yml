@@ -1,0 +1,53 @@
+name: Build Both SUV Tech Solutions APKs (Host Control + Referee Client)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-both-apks:
+    name: Build Host Control APK & Referee Client APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Both APKs (:host-control & :referee-client)
+        run: gradle :host-control:assembleDebug :referee-client:assembleDebug --no-daemon
+
+      - name: Prepare Named APKs
+        run: |
+          mkdir -p dist_apks
+          cp host-control/build/outputs/apk/debug/host-control-debug.apk dist_apks/SUV_Tech_Solutions_Host_Control.apk
+          cp referee-client/build/outputs/apk/debug/referee-client-debug.apk dist_apks/SUV_Tech_Solutions_Referee_Client.apk
+          ls -lh dist_apks/
+
+      - name: Upload Both APKs (Single Download Bundle)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SUV-Tech-Solutions-Both-APKs
+          path: dist_apks/*.apk
+
+      - name: Upload Host Control APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SUV-Tech-Solutions-Host-Control-APK
+          path: dist_apks/SUV_Tech_Solutions_Host_Control.apk
+
+      - name: Upload Referee Client APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SUV-Tech-Solutions-Referee-Client-APK
+          path: dist_apks/SUV_Tech_Solutions_Referee_Client.apk
